@@ -1,0 +1,16 @@
+# Ignore everything
+*
+*/
+
+# Allow specific files
+!.gitignore
+!README.md
+
+# Allow dist folder and exe
+!dist/
+!dist/PrimalHunterDownloader.exe
+
+# Always ignore user data
+config.json
+*.epub
+*.pdf
