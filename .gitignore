@@ -5,12 +5,15 @@
 # Allow specific files
 !.gitignore
 !README.md
+!NOVELBIN_SCRAPER_README.md
+!requirements.txt
+!novelbin_scraper.py
 
 # Allow dist folder and exe
 !dist/
 !dist/PrimalHunterDownloader.exe
 
-# Always ignore user data
+# Always ignore user data and generated files
 config.json
 *.epub
 *.pdf
