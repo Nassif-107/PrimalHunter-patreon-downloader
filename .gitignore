@@ -6,8 +6,10 @@
 !.gitignore
 !README.md
 !NOVELBIN_SCRAPER_README.md
+!IMPORTANT_NOTE.md
 !requirements.txt
 !novelbin_scraper.py
+!scrape_wallstreet.py
 
 # Allow dist folder and exe
 !dist/
@@ -15,5 +17,7 @@
 
 # Always ignore user data and generated files
 config.json
-*.epub
 *.pdf
+
+# Allow specific EPUB files
+!A_Wall_Street_Geniuss_Final_Investment_Playbook.epub

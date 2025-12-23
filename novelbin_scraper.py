@@ -34,6 +34,19 @@ class NovelBinScraper:
                 'mobile': False
             }
         )
+        # Add realistic headers
+        self.scraper.headers.update({
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+            'Accept-Language': 'en-US,en;q=0.9',
+            'Accept-Encoding': 'gzip, deflate, br',
+            'DNT': '1',
+            'Connection': 'keep-alive',
+            'Upgrade-Insecure-Requests': '1',
+            'Sec-Fetch-Dest': 'document',
+            'Sec-Fetch-Mode': 'navigate',
+            'Sec-Fetch-Site': 'none',
+            'Cache-Control': 'max-age=0',
+        })
         self.base_url = "https://novelbin.com"
 
     def get_page(self, url, max_retries=3):
@@ -120,7 +133,31 @@ class NovelBinScraper:
             print("Failed to fetch novel page, will try sequential chapter discovery")
             return self.discover_chapters_sequentially(first_chapter_url)
 
-        # Look for chapter list
+        # First, try to find the last chapter number from metadata
+        last_chapter_meta = soup.find('meta', property='og:novel:lastest_chapter_url')
+        if not last_chapter_meta:
+            last_chapter_meta = soup.find('meta', property='og:novel:lastest_chapter_name')
+
+        last_chapter_num = None
+        if last_chapter_meta:
+            content = last_chapter_meta.get('content', '')
+            # Extract chapter number from URL or name (e.g., "chapter-293" or "Chapter 293")
+            match = re.search(r'chapter[- ](\d+)', content, re.IGNORECASE)
+            if match:
+                last_chapter_num = int(match.group(1))
+                print(f"Detected last chapter: {last_chapter_num}")
+
+        # If we found the last chapter number, generate all chapter URLs
+        if last_chapter_num:
+            print(f"Generating URLs for chapters 1 to {last_chapter_num}...")
+            chapter_links = []
+            for i in range(1, last_chapter_num + 1):
+                chapter_url = f"{self.base_url}/b/{novel_slug}/chapter-{i}"
+                chapter_links.append(chapter_url)
+            print(f"Generated {len(chapter_links)} chapter URLs")
+            return chapter_links
+
+        # Fallback: Look for chapter list in the page
         chapter_links = []
 
         # Try to find the chapter list container
