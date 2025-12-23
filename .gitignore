@@ -18,6 +18,7 @@
 # Always ignore user data and generated files
 config.json
 *.pdf
+scrape_progress.json
 
 # Allow specific EPUB files
 !A_Wall_Street_Geniuss_Final_Investment_Playbook.epub
